@@ -1,16 +1,30 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 
-type Props = { videoSrc?: string; posterSrc?: string; title?: string; subtitle?: string; className?: string; autoPlay?: boolean; muted?: boolean; loop?: boolean; };
+type Props = {
+  videoSrc?: string;
+  posterSrc?: string;
+  title?: string;
+  subtitle?: string;
+  className?: string;
+  autoPlay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+};
+
 export default function CinematicHeroVideo({
-  videoSrc = "", // can be empty while you fight video; poster will show
-  posterSrc = "/videos/hero-poster.jpg",
+  videoSrc = "",
+  posterSrc = "/videos/hero/hero-poster.jpg",
   title = "St Mary’s House Dental Care",
   subtitle = "Luxury, 3D-first dentistry in Shoreham-by-Sea.",
-  className = "", autoPlay = true, muted = true, loop = true,
+  className = "",
+  autoPlay = true,
+  muted = true,
+  loop = true,
 }: Props) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [loaded, setLoaded] = useState(false);
+
   useEffect(() => {
     const v = ref.current; if (!v || !videoSrc) return;
     const ok = () => setLoaded(true), bad = () => setLoaded(false);
